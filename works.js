@@ -1,7 +1,7 @@
 // The photographs, in the order they hang on the wall.
 // To add one: put the image in photos/, then copy a block below and change it.
 //   id     short name for the link, letters, digits and hyphens only
-//   wall   paint colour of the wall behind this photograph (keep it dark)
+//   wall   background colour behind this photograph (keep it light)
 //   text   the memoir, with an empty line between paragraphs
 
 const SPACE_FOR_NEXT = false; // true adds an empty lit spot at the end of the wall
@@ -14,7 +14,7 @@ const WORKS = [
     width: 1080,
     height: 717,
     alt: "A wide beach seen from the top of the dunes: pale sand, green breaking waves, and a ship small on the horizon.",
-    wall: "#112d2f",
+    wall: "#e6cb9e",
     text: `
 We sat atop the dunes, tired. We had spent the better part of the day rolling down the hillocks of sand, trying to outcompete each other in the variety of ways we could find to tumble. The final winner was the sand: it had found nearly every crevice of both of our clothes. Coming second, though, was the unkempt, raucous laughter that escaped us for the entirety of our escapade.
 
