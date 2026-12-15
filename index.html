@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shot on film</title>
+<meta name="claude:search" content="A museum-style gallery of film photographs, each with a short memoir. Visitors walk sideways along a dark painted wall; a spotlight comes on over the photograph they stop at, and its memoir reads underneath. Also: photo exhibition, portfolio, photo essay.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#112d2f;--ink:#f4eddf;--soft:#cbd0c4;--sand:#e9c48f;
+  --w:min(100vw - 48px,920px,max(270px,(100svh - 350px)*1.5));--bay:calc(var(--w) + clamp(40px,14vw,220px))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 18px/1.65 Newsreader,Georgia,serif;overflow-x:clip;transition:background-color .9s}
+button{font:500 17px/1 Newsreader,Georgia,serif;color:var(--ink);background:none;border:1px solid #f4eddf80;border-radius:2px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{background:var(--ink);color:#14282a}
+button:disabled{opacity:.35;cursor:default;background:none;color:var(--ink)}
+:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+
+/* ceiling and wall */
+header{background:#0b1717;padding:14px max(5vw,16px);display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+h1{font-size:24px;line-height:1.1;font-weight:500;margin:0}
+header p{margin:0;font-size:16px;color:var(--soft)}
+#walk{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--bay)/2);
+  background:linear-gradient(#050b0b,#050b0b) 0 0/100% 9px no-repeat,linear-gradient(#0009,#0000) 0 9px/100% 130px no-repeat}
+#walk::-webkit-scrollbar{display:none}
+.bay{flex:0 0 var(--bay);scroll-snap-align:center;position:relative;display:grid;justify-items:center;padding:118px 0 76px;isolation:isolate}
+.lamp{position:absolute;top:5px;left:50%;width:44px;margin-left:-22px;z-index:2}
+.lamp .bulb{fill:#3b4542;transition:fill .6s}
+.beam,.pool{position:absolute;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s}
+.beam{top:56px;left:50%;width:calc(var(--w)*1.12);height:62%;transform:translateX(-50%);filter:blur(16px)}
+.beam::before{content:"";position:absolute;inset:0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(#ffeac6b0,#ffeac600)}
+.pool{inset:20px -12% 0;background:radial-gradient(closest-side,#ffe3b0b0,#ffe3b080 55%,#ffe3b02e 82%,#ffe3b000)}
+.frame{position:relative;width:var(--w);padding:clamp(6px,1vw,11px);background:linear-gradient(#4a3524,#24180f);
+  box-shadow:0 2px 0 #7a5a3c inset,0 4px 5px #0008,0 26px 30px -8px #000a}
+.frame img{display:block;width:100%;height:auto;background:#fff}
+.frame::after{content:"";position:absolute;inset:0;background:#081718;opacity:.74;transition:opacity .9s}
+.on .beam,.on .pool{opacity:1}
+.on .bulb{fill:#fff3d6}
+.on .frame::after{opacity:0}
+.empty .frame{background:none;box-shadow:none;aspect-ratio:3/2;display:grid;place-items:center}
+.empty .frame::after{display:none}
+.empty i{width:9px;height:9px;border-radius:50%;background:#d8c7a3;box-shadow:0 12px 7px #0009}
+
+/* wall text */
+main{padding:0 max(5vw,16px) 72px}
+.bar{max-width:920px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.bar p{margin:0;font-size:16px;color:var(--soft);text-align:center}
+#next{justify-self:end}#prev{justify-self:start}
+article{max-width:620px;margin:40px auto 0}
+h2{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:500;margin:0 0 26px;text-wrap:balance}
+article p{margin:0 0 1.15em;text-wrap:pretty}
+#on{display:block;margin:38px auto 0;max-width:620px;width:100%}
+
+/* floor */
+footer{position:relative;border-top:16px solid #0d2122;color:#2a1a0c;overflow:hidden;min-height:250px;display:grid;align-items:end;
+  background:linear-gradient(#0006,#0000 45%),linear-gradient(#c59a63,#c59a63) 0 100%/100% 84px no-repeat,repeating-linear-gradient(#0000 0 37px,#6b451f66 37px 39px),#c59a63}
+footer svg{position:absolute;top:8px;left:50%;width:min(440px,84vw);transform:translateX(-50%)}
+footer nav{padding:150px max(5vw,16px) 18px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px}
+footer a{color:inherit;font-weight:500;font-size:17px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+footer a:focus-visible{outline-color:#2a1a0c}
+@media(max-width:600px){body{font-size:17px}.bay{padding-top:104px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Shot on film</h1><p>Photographs and memoirs</p></header>
+<div id="walk" role="region" aria-label="Gallery wall" tabindex="0"></div>
+<main>
+  <div class="bar"><button id="prev">Previous</button><p id="where" aria-live="polite"></p><button id="next">Next</button></div>
+  <article id="memoir"></article>
+  <button id="on">Walk on</button>
+</main>
+<footer>
+  <svg viewBox="0 0 440 130" aria-hidden="true">
+    <ellipse cx="220" cy="116" rx="212" ry="10" fill="#3a220c" opacity=".45"/>
+    <path d="M52 48h16v66H52zM372 48h16v66h-16z" fill="#1c1410"/>
+    <path d="M30 22h380l22 20H8z" fill="#7d5230"/><path d="M30 22h380l4 4H26z" fill="#b98355"/>
+    <path d="M8 42h424v12H8z" fill="#4a2e18"/>
+  </svg>
+  <nav id="list" aria-label="Photographs"></nav>
+</footer>
+
+<script src="works.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), walk=$('walk');
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const stops=[...WORKS];
+if(SPACE_FOR_NEXT)stops.push({id:'next-photograph',title:'The next photograph hangs here',empty:true,wall:'#2b3036',text:''});
+const lamp='<svg class="lamp" viewBox="0 0 44 56" aria-hidden="true"><path d="M19 0h6v16h-6z" fill="#050b0b"/><path d="M11 14h22l5 32H6z" fill="#0a1212"/><path d="M11 14h7l-4 32H6z" fill="#34423f"/><ellipse class="bulb" cx="22" cy="46" rx="16" ry="5"/></svg><div class="pool"></div><div class="beam"></div>';
+
+const bays=stops.map(s=>{
+  const bay=el('div','bay'+(s.empty?' empty':''));
+  bay.innerHTML=lamp;
+  const frame=el('div','frame');
+  if(s.empty)frame.append(el('i'));
+  else{const img=el('img');img.alt=s.alt;img.width=s.width;img.height=s.height;img.src=s.photo;frame.append(img)}
+  bay.append(frame);walk.append(bay);
+  return bay;
+});
+WORKS.forEach(s=>{const a=el('a','',s.title);a.href='#'+s.id;$('list').append(a)});
+
+let now=-1;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function show(i){
+  if(i===now)return;
+  now=i;
+  const s=stops[i];
+  bays.forEach((b,n)=>b.classList.toggle('on',n===i));
+  document.body.style.setProperty('--wall',s.wall);
+  $('memoir').replaceChildren(el('h2','',s.title),...s.text.trim().split(/\n\s*\n/).filter(Boolean).map(p=>el('p','',p)));
+  $('where').textContent=s.empty?'An empty spot':`Photograph ${i+1} of ${WORKS.length}`;
+  $('prev').disabled=i===0;
+  $('next').disabled=i===stops.length-1;
+  $('on').hidden=stops.length<2;
+  $('on').textContent=i===stops.length-1?'Back to the first photograph':stops[i+1].empty?'Walk on':'Walk on to the next photograph';
+}
+function go(i,jump){
+  i=Math.max(0,Math.min(stops.length-1,i));
+  const b=bays[i];
+  walk.scrollTo({left:b.offsetLeft-walk.offsetLeft+b.offsetWidth/2-walk.clientWidth/2,behavior:jump||calm.matches?'instant':'smooth'});
+}
+function nearest(){
+  const r=walk.getBoundingClientRect(),mid=r.left+r.width/2;
+  let best=0,gap=Infinity;
+  bays.forEach((b,i)=>{const q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-mid);if(d<gap){gap=d;best=i}});
+  return best;
+}
+let rest;
+walk.addEventListener('scroll',()=>{
+  show(nearest());
+  clearTimeout(rest);
+  rest=setTimeout(()=>{try{history.replaceState(null,'','#'+stops[now].id)}catch{}},250);
+},{passive:true});
+const top_=()=>scrollTo({top:0,behavior:calm.matches?'instant':'smooth'});
+$('prev').onclick=()=>go(now-1);
+$('next').onclick=()=>go(now+1);
+$('on').onclick=()=>{go(now===stops.length-1?0:now+1);top_()};
+$('list').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(stops.findIndex(s=>'#'+s.id===a.getAttribute('href')));top_()};
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const d={ArrowLeft:-1,ArrowRight:1}[e.key];
+  if(d){e.preventDefault();go(now+d)}
+});
+const fromHash=()=>Math.max(0,stops.findIndex(s=>'#'+s.id===location.hash));
+addEventListener('hashchange',()=>go(fromHash()));
+const start=fromHash();
+show(start);go(start,true);
+}
+</script>
+</body>
+</html>

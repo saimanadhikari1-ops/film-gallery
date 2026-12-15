@@ -1,0 +1,32 @@
+// The photographs, in the order they hang on the wall.
+// To add one: put the image in photos/, then copy a block below and change it.
+//   id     short name for the link, letters, digits and hyphens only
+//   wall   paint colour of the wall behind this photograph (keep it dark)
+//   text   the memoir, with an empty line between paragraphs
+
+const SPACE_FOR_NEXT = true; // false removes the empty lit spot at the end of the wall
+
+const WORKS = [
+  {
+    id: "dunes",
+    title: "The final winner was the sand",
+    photo: "photos/dunes.jpg",
+    width: 1080,
+    height: 717,
+    alt: "A wide beach seen from the top of the dunes: pale sand, green breaking waves, and a ship small on the horizon.",
+    wall: "#112d2f",
+    text: `
+We sat atop the dunes, tired. We had spent the better part of the day rolling down the hillocks of sand, trying to outcompete each other in the variety of ways we could find to tumble. The final winner was the sand: it had found nearly every crevice of both of our clothes. Coming second, though, was the unkempt, raucous laughter that escaped us for the entirety of our escapade.
+
+As we looked out to the ocean, Paolo asked me if I freestyled. I said no. “Do you?” I asked. He said sometimes, but only in Italian. He asked me if I would freestyle with him, each in our own language. I thought for a second, amused. I agreed.
+
+All I remember of my attempt is that it is best kept to myself. As I let loose words on the beat he played, I found myself cringing at my sheer lack of extempore lyrical prose.
+
+I also remember being afraid in that moment, but I couldn’t quite place what I was scared of. An Italian judging my Nepali freestyle? How could a space as free of judgment as that possibly invite self-doubt? For me, there was a clear answer even then, but I didn’t (want to?) think much about it. So clouded was I by my own fears at that moment that I sadly don’t remember much of how Paolo’s sounded. I like to think it was personal, a little clunky, but very sincere.
+
+After we were done with our exchange, we went for a hike through the dunes. That in itself was an adventure that deserves a piece of its own, either as another memoir or, more fittingly, a memory. I don’t know if I will write it down.
+
+At the bus stop right before we headed back, I realized I had lost my keys. Even to this day, I like to imagine them buried under the cascading sand avalanches of our creation, safe from the echoes of some really bad Nepali freestyle.
+`,
+  },
+];
