@@ -4,7 +4,7 @@
 //   wall   paint colour of the wall behind this photograph (keep it dark)
 //   text   the memoir, with an empty line between paragraphs
 
-const SPACE_FOR_NEXT = true; // false removes the empty lit spot at the end of the wall
+const SPACE_FOR_NEXT = false; // true adds an empty lit spot at the end of the wall
 
 const WORKS = [
   {
