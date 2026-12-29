@@ -2,6 +2,7 @@
 // To add one: put the image in photos/, then copy a block below and change it.
 //   id     short name for the link, letters, digits and hyphens only
 //   wall   background colour behind this photograph (keep it light)
+//   place  where it was taken, shown under the title when the plaque opens
 //   text   the memoir, with an empty line between paragraphs
 
 const SPACE_FOR_NEXT = false; // true adds an empty lit spot at the end of the wall
@@ -9,7 +10,8 @@ const SPACE_FOR_NEXT = false; // true adds an empty lit spot at the end of the w
 const WORKS = [
   {
     id: "dunes",
-    title: "echoes",
+    title: "Echoes",
+    place: "Stavanger, Norway",
     photo: "photos/dunes.jpg",
     width: 1080,
     height: 717,

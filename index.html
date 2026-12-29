@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Shot on film</title>
-<meta name="claude:search" content="An exhibition of film photographs, each with a memoir. Each photograph hangs large on a near-white wall; a small glass plaque in the lower left corner, marked with a blue dot, shows the title and opening words, and opens into a large square of frosted glass over the blurred photograph to read the whole memoir. Also: photo exhibition, museum label, portfolio, photo essay.">
+<meta name="claude:search" content="An exhibition of film photographs, each with a memoir. Each photograph hangs large on a near-white wall; a small rounded glass plaque in the lower right corner, marked with a blue dot, shows the title and opening words, and opens into a large square of frosted glass over the blurred photograph with the place it was taken and the whole memoir. Also: photo exhibition, museum label, portfolio, photo essay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <style>
 :root{color-scheme:light;--wall:#fbf8f2;--ink:#1c3335;--soft:#4a5149;--blue:#180FC2;
   --w:min(100vw - 32px,1240px,max(300px,(100svh - 96px)*1.5));--bay:calc(var(--w) + clamp(32px,10vw,180px));
@@ -36,26 +36,29 @@ footer a{color:inherit;font-weight:500;font-size:17px;min-height:44px;display:in
 
 /* the glass plaque */
 #veil{position:fixed;inset:0;z-index:4;background:#fbf8f238;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .7s var(--ease)}
-#plaque{position:fixed;z-index:5;left:var(--edge);bottom:var(--edge);width:var(--p);height:var(--p);color:#111;cursor:pointer;border-radius:3px;
+#plaque{position:fixed;z-index:5;right:var(--edge);bottom:var(--edge);width:var(--p);height:var(--p);color:#111;cursor:pointer;border-radius:16px;
   background:linear-gradient(135deg,#ffffff7a,#ffffff2e 55%,#ffffff4d);
   -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   border:1px solid #ffffffc0;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff59,0 1px 3px #2a1d0e26,0 14px 34px -10px #2a1d0e4d;
-  transition:width .7s var(--ease),height .7s var(--ease),left .7s var(--ease),bottom .7s var(--ease),background .7s}
+  transition:width .7s var(--ease),height .7s var(--ease),right .7s var(--ease),bottom .7s var(--ease),border-radius .7s var(--ease),background .7s}
 #plaque::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,#ffffff8c,#ffffff00 32%,#ffffff00 70%,#ffffff33)}
 #plaque:hover{background:linear-gradient(135deg,#ffffff99,#ffffff40 55%,#ffffff5e)}
 .dot{position:absolute;z-index:1;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px #180fc21f,0 3px 8px #180fc266;transition:transform .7s var(--ease)}
-.in{position:absolute;inset:0;padding:18px;overflow:hidden;display:flex;flex-direction:column;transition:padding .7s var(--ease)}
+.in{position:absolute;inset:0;padding:18px;overflow:hidden;border-radius:inherit;display:flex;flex-direction:column;transition:padding .7s var(--ease)}
 #plaque h2{font-size:26px;line-height:1.05;font-weight:500;margin:0 34px 10px 0;transition:font-size .7s var(--ease),margin .7s var(--ease)}
-.txt{display:grid;flex:1 0 auto}
+.txt{display:grid;flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
+.open .txt{flex:1 0 auto;grid-template-rows:auto}
+.place{margin:0 0 28px;font-style:italic;font-size:19px;line-height:1.3;color:#3b3b3b;display:flex;align-items:center;gap:12px}
+.place::before{content:"";width:28px;height:2px;border-radius:1px;background:var(--blue)}
 .snip,.full{grid-area:1/1}
-.snip{margin:0;font-size:15px;line-height:1.45;transition:opacity .25s}
+.snip{margin:0;align-self:center;justify-self:center;max-width:14em;text-align:center;font-size:15px;line-height:1.45;transition:opacity .25s}
 .full{font-size:17px;line-height:1.65;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .full p{margin:0 0 1.1em;text-wrap:pretty}
 .open #veil{opacity:1;pointer-events:auto}
-.open #plaque{left:calc((100vw - var(--P))/2);bottom:calc((100svh - var(--P))/2);width:var(--P);height:var(--P);cursor:auto;background:linear-gradient(135deg,#ffffffa6,#ffffff6b 55%,#ffffff80)}
+.open #plaque{right:calc((100vw - var(--P))/2);border-radius:24px;bottom:calc((100svh - var(--P))/2);width:var(--P);height:var(--P);cursor:auto;background:linear-gradient(135deg,#ffffffa6,#ffffff6b 55%,#ffffff80)}
 .open .dot{transform:scale(1.2)}
 .open .in{overflow-y:auto;padding:clamp(24px,5vw,56px)}
-.open #plaque h2{font-size:clamp(34px,5vw,48px);margin-bottom:26px}
+.open #plaque h2{font-size:clamp(34px,5vw,48px);margin-bottom:12px}
 .open .snip{opacity:0}
 .open .full{opacity:1;visibility:visible;transition:opacity .5s .35s}
 @media(max-width:600px){body{font-size:17px}.bay{padding:24px 0}}
@@ -110,8 +113,9 @@ function show(i){
   plaque.hidden=!!s.empty;
   const words=s.text.trim().split(/\s+/);
   $('ptitle').textContent=s.title;
-  $('snip').textContent=words.slice(0,8).join(' ').replace(/[.,;:!?]+$/,'')+(words.length>8?'…':'');
-  $('full').replaceChildren(...s.text.trim().split(/\n\s*\n/).filter(Boolean).map(p=>el('p','',p)));
+  const n=s.snippetWords||6;
+  $('snip').textContent=words.slice(0,n).join(' ').replace(/[.,;:!?]+$/,'')+(words.length>n?'…':'');
+  $('full').replaceChildren(...(s.place?[el('p','place',s.place)]:[]),...s.text.trim().split(/\n\s*\n/).filter(Boolean).map(p=>el('p','',p)));
   $('where').textContent=s.empty?'An empty spot':`Photograph ${i+1} of ${WORKS.length}`;
   $('prev').disabled=i===0;
   $('next').disabled=i===stops.length-1;
