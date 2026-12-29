@@ -9,7 +9,7 @@ const SPACE_FOR_NEXT = false; // true adds an empty lit spot at the end of the w
 const WORKS = [
   {
     id: "dunes",
-    title: "The final winner was the sand",
+    title: "echoes",
     photo: "photos/dunes.jpg",
     width: 1080,
     height: 717,
