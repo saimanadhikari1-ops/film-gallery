@@ -3,6 +3,7 @@
 //   id     short name for the link, letters, digits and hyphens only
 //   wall   background colour behind this photograph (keep it light)
 //   place  where it was taken, shown under the title when the plaque opens
+//   zoom   optional larger scan used for the full-screen close-up (falls back to photo)
 //   text   the memoir, with an empty line between paragraphs
 
 const SPACE_FOR_NEXT = false; // true adds an empty lit spot at the end of the wall

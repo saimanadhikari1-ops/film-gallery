@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Shot on film</title>
-<meta name="claude:search" content="An exhibition of film photographs, each with a memoir. Each photograph hangs large on a near-white wall; a small rounded glass plaque in the lower right corner, marked with a blue dot, shows the title and opening words, and opens into a large square of frosted glass over the blurred photograph with the place it was taken and the whole memoir. Also: photo exhibition, museum label, portfolio, photo essay.">
+<meta name="claude:search" content="An exhibition of film photographs, each with a memoir. Each photograph hangs large on a near-white wall; a small rounded glass plaque in the lower right corner, marked with a blue dot, shows the title and opening words, and opens into a large square of frosted glass over the blurred photograph with the place it was taken and the whole memoir. Moving the mouse over a photograph fills the screen with a magnified view that follows the pointer, like a loupe. Also: photo exhibition, museum label, portfolio, photo essay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <style>
 :root{color-scheme:light;--wall:#fbf8f2;--ink:#1c3335;--soft:#4a5149;--blue:#180FC2;
   --w:min(100vw - 32px,1240px,max(300px,(100svh - 96px)*1.5));--bay:calc(var(--w) + clamp(32px,10vw,180px));
-  --edge:clamp(16px,2.5vw,32px);--p:clamp(150px,18vw,230px);--P:calc(min(100vw,100svh) - 32px);--ease:cubic-bezier(.22,.8,.24,1)}
+  --edge:clamp(16px,2.5vw,32px);--p:clamp(170px,20vw,260px);--P:calc(min(100vw,100svh) - 32px);--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--wall);color:var(--ink);font:400 18px/1.65 Newsreader,Georgia,serif;overflow-x:clip;display:grid;align-content:center;transition:background-color .9s}
@@ -24,7 +24,7 @@ button:disabled{opacity:.4;cursor:default;background:none;color:var(--ink)}
 #walk::-webkit-scrollbar{display:none}
 .bay{flex:0 0 var(--bay);scroll-snap-align:center;display:grid;justify-items:center;padding:40px 0}
 .print{width:var(--w);opacity:.45;transition:opacity .9s}
-.print img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 0 0 1px #5a3c140f,0 2px 6px #5a3c141a}
+.print img{cursor:crosshair;display:block;width:100%;height:auto;background:#fff;box-shadow:0 0 0 1px #5a3c140f,0 2px 6px #5a3c141a}
 .on .print{opacity:1}
 .empty .print{aspect-ratio:3/2;border:1px dashed #1c333566}
 .bar{width:min(100% - 32px,1240px);margin:0 auto 24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
@@ -45,7 +45,7 @@ footer a{color:inherit;font-weight:500;font-size:17px;min-height:44px;display:in
 #plaque:hover{background:linear-gradient(135deg,#ffffff99,#ffffff40 55%,#ffffff5e)}
 .dot{position:absolute;z-index:1;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px #180fc21f,0 3px 8px #180fc266;transition:transform .7s var(--ease)}
 .in{position:absolute;inset:0;padding:18px;overflow:hidden;border-radius:inherit;display:flex;flex-direction:column;transition:padding .7s var(--ease)}
-#plaque h2{font-size:26px;line-height:1.05;font-weight:500;margin:0 34px 10px 0;transition:font-size .7s var(--ease),margin .7s var(--ease)}
+#plaque h2{font-size:clamp(26px,var(--p)*.13,34px);line-height:1.05;font-weight:500;text-align:center;margin:max(0px,calc(var(--p)*.25 - 35px)) 0 0;transition:font-size .7s var(--ease),margin .7s var(--ease)}
 .txt{display:grid;flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
 .open .txt{flex:1 0 auto;grid-template-rows:auto}
 .place{margin:0 0 28px;font-style:italic;font-size:19px;line-height:1.3;color:#3b3b3b;display:flex;align-items:center;gap:12px}
@@ -58,9 +58,15 @@ footer a{color:inherit;font-weight:500;font-size:17px;min-height:44px;display:in
 .open #plaque{right:calc((100vw - var(--P))/2);border-radius:24px;bottom:calc((100svh - var(--P))/2);width:var(--P);height:var(--P);cursor:auto;background:linear-gradient(135deg,#ffffffa6,#ffffff6b 55%,#ffffff80)}
 .open .dot{transform:scale(1.2)}
 .open .in{overflow-y:auto;padding:clamp(24px,5vw,56px)}
-.open #plaque h2{font-size:clamp(34px,5vw,48px);margin-bottom:12px}
+.open #plaque h2{font-size:clamp(34px,5vw,48px);text-align:left;margin:0 0 12px}
 .open .snip{opacity:0}
 .open .full{opacity:1;visibility:visible;transition:opacity .5s .35s}
+
+/* the full-screen magnifier */
+#zoom{position:fixed;inset:0;z-index:8;overflow:hidden;background:#fbf8f2;opacity:0;pointer-events:none;transition:opacity .3s ease}
+#zoom.on{opacity:1}
+#zoom img{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+.zooming #plaque{pointer-events:none}
 @media(max-width:600px){body{font-size:17px}.bay{padding:24px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -69,6 +75,7 @@ footer a{color:inherit;font-weight:500;font-size:17px;min-height:44px;display:in
 <div id="walk" role="region" aria-label="Gallery wall" tabindex="0"></div>
 <div class="bar"><button id="prev">Previous</button><p id="where" aria-live="polite"></p><button id="next">Next</button></div>
 <footer><nav id="list" aria-label="Photographs"></nav></footer>
+<div id="zoom" aria-hidden="true"><img alt=""></div>
 <div id="veil"></div>
 <div id="plaque" role="button" tabindex="0" aria-expanded="false" aria-label="Read the memoir">
   <span class="dot" aria-hidden="true"></span>
@@ -155,6 +162,55 @@ addEventListener('hashchange',()=>go(fromHash()));
 const start=fromHash();
 show(start);go(start,true);
 if(location.search.includes('plaque=open'))setOpen(true);
+
+/* magnifier: follows the mouse over the photograph, the wheel changes how close it looks */
+const zoom=$('zoom'), zimg=zoom.querySelector('img'), fine=matchMedia('(hover:hover) and (pointer:fine)');
+let Z=2.5, zoomed=false, at=null, tx=0, ty=0, cx=0, cy=0, run=0;
+const inside=(r,x,y)=>r&&r.width>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+const photoRect=()=>{const i=bays[now]&&bays[now].querySelector('img');return i&&i.getBoundingClientRect()};
+function setZoom(on){
+  if(on===zoomed)return;
+  zoomed=on;
+  if(on){const s=stops[now],src=s.zoom||s.photo;if(zimg.getAttribute('src')!==src)zimg.src=src}
+  zoom.classList.toggle('on',on);
+  document.body.classList.toggle('zooming',on);
+  if(on)place(true);
+}
+function place(snap){
+  const r=photoRect();
+  if(!zoomed||!at||!r)return;
+  const s=stops[now],ar=s.width/s.height,vw=innerWidth,vh=innerHeight;
+  let w=Math.max(r.width*Z,vw,vh*ar),h=w/ar;
+  zimg.style.width=w+'px';zimg.style.height=h+'px';
+  const u=Math.min(1,Math.max(0,(at.x-r.left)/r.width)),v=Math.min(1,Math.max(0,(at.y-r.top)/r.height));
+  tx=-(w-vw)*u;ty=-(h-vh)*v;
+  if(snap||calm.matches){cx=tx;cy=ty}
+  if(!run)run=requestAnimationFrame(glide);
+}
+function glide(){
+  run=0;
+  cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;
+  if(Math.abs(tx-cx)<.3&&Math.abs(ty-cy)<.3){cx=tx;cy=ty}
+  zimg.style.transform=`translate3d(${cx}px,${cy}px,0)`;
+  if(zoomed&&(cx!==tx||cy!==ty))run=requestAnimationFrame(glide);
+}
+function track(x,y){
+  at={x,y};
+  const s=stops[now],over=inside(photoRect(),x,y),onPlaque=inside(plaque.getBoundingClientRect(),x,y);
+  setZoom(!isOpen()&&!s.empty&&over&&(zoomed||!onPlaque));
+  place(false);
+}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&fine.matches)track(e.clientX,e.clientY)},{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>{at=null;setZoom(false)});
+addEventListener('blur',()=>setZoom(false));
+addEventListener('resize',()=>place(true));
+addEventListener('wheel',e=>{
+  if(!zoomed)return;
+  e.preventDefault();
+  Z=Math.min(8,Math.max(1.2,Z*Math.exp(-e.deltaY*.0015)));
+  place(false);
+},{passive:false});
+plaque.addEventListener('click',()=>setZoom(false));
 }
 </script>
 </body>
