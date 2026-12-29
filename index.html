@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <style>
 :root{color-scheme:light;--wall:#fbf8f2;--ink:#1c3335;--soft:#4a5149;--blue:#180FC2;
-  --w:min(100vw - 32px,1240px,max(300px,(100svh - 96px)*1.5));--bay:calc(var(--w) + clamp(32px,10vw,180px));
+  --side:calc(var(--p) + var(--edge) + 24px);--w:min(100vw - var(--side) - 32px,1240px,max(300px,(100svh - 80px)*1.5));--bay:calc(var(--w) + clamp(32px,10vw,180px));
   --edge:clamp(16px,2.5vw,32px);--p:clamp(170px,20vw,260px);--P:calc(min(100vw,100svh) - 32px);--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
@@ -20,7 +20,7 @@ button:disabled{opacity:.4;cursor:default;background:none;color:var(--ink)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 
 /* the photographs, hung on a white wall */
-#walk{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--bay)/2)}
+#walk{margin-right:var(--side);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--bay)/2)}
 #walk::-webkit-scrollbar{display:none}
 .bay{flex:0 0 var(--bay);scroll-snap-align:center;display:grid;justify-items:center;padding:40px 0}
 .print{width:var(--w);opacity:.45;transition:opacity .9s}
@@ -45,7 +45,7 @@ footer a{color:inherit;font-weight:500;font-size:17px;min-height:44px;display:in
 #plaque:hover{background:linear-gradient(135deg,#ffffff99,#ffffff40 55%,#ffffff5e)}
 .dot{position:absolute;z-index:1;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px #180fc21f,0 3px 8px #180fc266;transition:transform .7s var(--ease)}
 .in{position:absolute;inset:0;padding:18px;overflow:hidden;border-radius:inherit;display:flex;flex-direction:column;transition:padding .7s var(--ease)}
-#plaque h2{font-size:clamp(26px,var(--p)*.13,34px);line-height:1.05;font-weight:500;text-align:center;margin:max(0px,calc(var(--p)*.25 - 35px)) 0 0;transition:font-size .7s var(--ease),margin .7s var(--ease)}
+#plaque h2{font-size:clamp(26px,var(--p)*.13,34px);line-height:1.05;font-weight:500;text-align:left;margin:max(0px,calc(var(--p)*.25 - 35px)) 34px 0 0;transition:font-size .7s var(--ease),margin .7s var(--ease)}
 .txt{display:grid;flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
 .open .txt{flex:1 0 auto;grid-template-rows:auto}
 .place{margin:0 0 28px;font-style:italic;font-size:19px;line-height:1.3;color:#3b3b3b;display:flex;align-items:center;gap:12px}
@@ -67,7 +67,9 @@ footer a{color:inherit;font-weight:500;font-size:17px;min-height:44px;display:in
 #zoom.on{opacity:1}
 #zoom img{position:absolute;left:0;top:0;max-width:none;will-change:transform}
 .zooming #plaque{pointer-events:none}
-@media(max-width:600px){body{font-size:17px}.bay{padding:24px 0}}
+/* tall screens: the plaque gets its own space under the photograph instead of beside it */
+@media(orientation:portrait){:root{--w:min(100vw - 32px,1240px,max(260px,(100svh - 80px - var(--side))*1.5))}#walk{margin-right:0}body{padding-bottom:var(--side)}}
+@media(max-width:600px){body{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -166,12 +168,15 @@ if(location.search.includes('plaque=open'))setOpen(true);
 /* magnifier: follows the mouse over the photograph, the wheel changes how close it looks */
 const zoom=$('zoom'), zimg=zoom.querySelector('img'), fine=matchMedia('(hover:hover) and (pointer:fine)');
 let Z=2.5, zoomed=false, at=null, tx=0, ty=0, cx=0, cy=0, run=0;
+/* load each large scan quietly after the page; until it arrives the close-up uses the page photo */
+const ready=new Set();
+addEventListener('load',()=>{for(const s of WORKS)if(s.zoom){const im=new Image();im.onload=()=>{ready.add(s.zoom);if(zoomed&&stops[now]===s)zimg.src=s.zoom};im.src=s.zoom}});
 const inside=(r,x,y)=>r&&r.width>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
 const photoRect=()=>{const i=bays[now]&&bays[now].querySelector('img');return i&&i.getBoundingClientRect()};
 function setZoom(on){
   if(on===zoomed)return;
   zoomed=on;
-  if(on){const s=stops[now],src=s.zoom||s.photo;if(zimg.getAttribute('src')!==src)zimg.src=src}
+  if(on){const s=stops[now],src=s.zoom&&ready.has(s.zoom)?s.zoom:s.photo;if(zimg.getAttribute('src')!==src)zimg.src=src}
   zoom.classList.toggle('on',on);
   document.body.classList.toggle('zooming',on);
   if(on)place(true);

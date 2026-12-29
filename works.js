@@ -14,8 +14,9 @@ const WORKS = [
     title: "Echoes",
     place: "Stavanger, Norway",
     photo: "photos/dunes.jpg",
-    width: 1080,
-    height: 717,
+    zoom: "photos/dunes-full.jpg",
+    width: 2000,
+    height: 1359,
     alt: "A wide beach seen from the top of the dunes: pale sand, green breaking waves, and a ship small on the horizon.",
     wall: "#fbf8f2",
     text: `
