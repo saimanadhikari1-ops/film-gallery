@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Shot on film</title>
-<meta name="claude:search" content="A gallery of film photographs, each with a short memoir. Each photograph floats large over a warm sand-coloured background in soft daylight, with its memoir underneath; with several, visitors move sideways from one to the next. Also: photo exhibition, portfolio, photo essay.">
+<meta name="claude:search" content="An exhibition of film photographs, each with a short memoir. Each photograph hangs large and flat on a near-white wall with the faintest warm tint, with its memoir underneath; with several, visitors move sideways from one to the next. Also: photo exhibition, portfolio, photo essay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
-:root{color-scheme:light;--wall:#e6cb9e;--ink:#1c3335;--soft:#4a5149;
-  --w:min(100vw - 32px,1160px,max(300px,(100svh - 150px)*1.5));--bay:calc(var(--w) + clamp(32px,10vw,180px))}
+:root{color-scheme:light;--wall:#fbf8f2;--ink:#1c3335;--soft:#4a5149;
+  --w:min(100vw - 32px,1240px,max(300px,(100svh - 96px)*1.5));--bay:calc(var(--w) + clamp(32px,10vw,180px))}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--wall);color:var(--ink);font:400 18px/1.65 Newsreader,Georgia,serif;overflow-x:clip;transition:background-color .9s}
 button{font:500 17px/1 Newsreader,Georgia,serif;color:var(--ink);background:none;border:1px solid #1c333580;border-radius:2px;min-height:44px;padding:0 18px;cursor:pointer}
@@ -17,26 +17,18 @@ button:hover{background:var(--ink);color:#fff6e4}
 button:disabled{opacity:.4;cursor:default;background:none;color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
-header{position:relative;z-index:1;padding:16px max(5vw,16px) 8px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-h1{font-size:24px;line-height:1.1;font-weight:500;margin:0}
-header p{margin:0;font-size:16px;color:var(--soft)}
 
-/* the photographs, floating in daylight */
-#walk{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--bay)/2);margin-top:-52px}
+/* the photographs, hung on a white wall */
+#walk{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--bay)/2)}
 #walk::-webkit-scrollbar{display:none}
-.bay{flex:0 0 var(--bay);scroll-snap-align:center;position:relative;display:grid;justify-items:center;padding:78px 0 112px;isolation:isolate}
-.pool{position:absolute;z-index:-2;inset:0 -14%;pointer-events:none;opacity:0;transition:opacity .9s;background:radial-gradient(closest-side,#fff6e0,#fff1d3b3 60%,#fff1d300)}
-.print{position:relative;width:var(--w);opacity:.45;transition:opacity .9s;animation:float 9s ease-in-out infinite alternate}
-.print img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 2px #5a3c1426,0 18px 36px -10px #5a3c1459}
-.ground{position:absolute;z-index:-1;bottom:26px;left:50%;width:calc(var(--w)*.86);height:44px;margin-left:calc(var(--w)*-.43);border-radius:50%;background:radial-gradient(closest-side,#6b451f80,#6b451f00);animation:ground 9s ease-in-out infinite alternate}
-.on .pool,.on .print{opacity:1}
-@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
-@keyframes ground{from{transform:scaleX(1)}to{transform:scaleX(.93);opacity:.75}}
+.bay{flex:0 0 var(--bay);scroll-snap-align:center;position:relative;display:grid;justify-items:center;padding:48px 0 56px;isolation:isolate}
+.print{position:relative;width:var(--w);opacity:.45;transition:opacity .9s}
+.print img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 0 0 1px #5a3c140f,0 2px 6px #5a3c141a}
+.on .print{opacity:1}
 .empty .print{aspect-ratio:3/2;border:1px dashed #1c333566}
-.empty .ground{display:none}
 
 main{padding:0 max(5vw,16px) 80px}
-.bar{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.bar{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .bar p{margin:0;font-size:16px;color:var(--soft);text-align:center}
 #next{justify-self:end}#prev{justify-self:start}
 article{max-width:620px;margin:20px auto 0}
@@ -44,15 +36,14 @@ h2{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:500;margin:0 0 26
 article p{margin:0 0 1.15em;text-wrap:pretty}
 #on{display:block;margin:38px auto 0;max-width:620px;width:100%}
 
-footer{background:#6b451f1f;padding:20px max(5vw,16px)}
+footer{background:#efe6d6;padding:20px max(5vw,16px)}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px}
 footer a{color:inherit;font-weight:500;font-size:17px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
-@media(max-width:600px){body{font-size:17px}.bay{padding-bottom:84px}.ground{bottom:20px;height:30px}}
+@media(max-width:600px){body{font-size:17px}.bay{padding:24px 0 36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Shot on film</h1><p>Photographs and memoirs</p></header>
 <div id="walk" role="region" aria-label="Gallery wall" tabindex="0"></div>
 <main>
   <div class="bar"><button id="prev">Previous</button><p id="where" aria-live="polite"></p><button id="next">Next</button></div>
@@ -70,12 +61,10 @@ const $=id=>document.getElementById(id), walk=$('walk');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const stops=[...WORKS];
 document.querySelector('.bar').hidden=document.querySelector('footer').hidden=stops.length+SPACE_FOR_NEXT<2;
-if(SPACE_FOR_NEXT)stops.push({id:'next-photograph',title:'The next photograph hangs here',empty:true,wall:'#e6cb9e',text:''});
-const light='<div class="pool"></div><div class="ground"></div>';
+if(SPACE_FOR_NEXT)stops.push({id:'next-photograph',title:'The next photograph hangs here',empty:true,wall:'#fbf8f2',text:''});
 
 const bays=stops.map(s=>{
   const bay=el('div','bay'+(s.empty?' empty':''));
-  bay.innerHTML=light;
   const print=el('div','print');
   if(!s.empty){const img=el('img');img.alt=s.alt;img.width=s.width;img.height=s.height;img.src=s.photo;print.append(img)}
   bay.append(print);walk.append(bay);
