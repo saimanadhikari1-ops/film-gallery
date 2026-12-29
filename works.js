@@ -3,7 +3,10 @@
 //   id     short name for the link, letters, digits and hyphens only
 //   wall   background colour behind this photograph (keep it light)
 //   place  where it was taken, shown under the title when the plaque opens
-//   zoom   optional larger scan used for the full-screen close-up (falls back to photo)
+//   photos one or more photographs; the first hangs large, the rest wait as small prints in the top right
+//          and swap places with it when clicked. Each has:
+//            photo  the page image, width/height its size in pixels, alt a short description
+//            zoom   optional larger scan used for the full-screen close-up (falls back to photo)
 //   text   the memoir, with an empty line between paragraphs
 
 const SPACE_FOR_NEXT = false; // true adds an empty lit spot at the end of the wall
@@ -13,11 +16,29 @@ const WORKS = [
     id: "dunes",
     title: "Echoes",
     place: "Stavanger, Norway",
-    photo: "photos/dunes.jpg",
-    zoom: "photos/dunes-full.jpg",
-    width: 2000,
-    height: 1359,
-    alt: "A wide beach seen from the top of the dunes: pale sand, green breaking waves, and a ship small on the horizon.",
+    photos: [
+      {
+        photo: "photos/dunes.jpg",
+        zoom: "photos/dunes-full.jpg",
+        width: 2000,
+        height: 1359,
+        alt: "A wide beach seen from the top of the dunes: pale sand, green breaking waves, and a ship small on the horizon.",
+      },
+      {
+        photo: "photos/dunes-3.jpg",
+        zoom: "photos/dunes-3-full.jpg",
+        width: 2000,
+        height: 1358,
+        alt: "A young man in a dark puffer jacket and jeans stands on a grassy dune above the sea, looking along the coast with a water bottle in his hand.",
+      },
+      {
+        photo: "photos/dunes-4.jpg",
+        zoom: "photos/dunes-4-full.jpg",
+        width: 1351,
+        height: 2000,
+        alt: "A tall view over golden grassy dunes and a wide beach curving toward a village and lighthouse, under a blue sky with big clouds; a red life ring stands in the sand.",
+      },
+    ],
     wall: "#fbf8f2",
     text: `
 We sat atop the dunes, tired. We had spent the better part of the day rolling down the hillocks of sand, trying to outcompete each other in the variety of ways we could find to tumble. The final winner was the sand: it had found nearly every crevice of both of our clothes. Coming second, though, was the unkempt, raucous laughter that escaped us for the entirety of our escapade.
