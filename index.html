@@ -2,283 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Shot on film</title>
-<meta name="claude:search" content="An exhibition of film photographs, each with a memoir. Each photograph hangs large on a near-white wall; a small rounded glass plaque in the lower right corner, marked with a blue dot, shows the title and opening words, and opens into a large square of frosted glass over the blurred photograph with the place it was taken and the whole memoir. Moving the mouse over a photograph fills the screen with a magnified view that follows the pointer, like a loupe. A piece can have several photographs: the others wait as small prints, wide ones in the top right corner and tall ones in the bottom left, and glide into place when clicked. Also: photo exhibition, museum label, portfolio, photo essay.">
+<title>Welcome</title>
+<meta name="claude:search" content="The front page of a film photography exhibition. One photograph fills the whole screen: a pale glow on the left, a dark field with a streak of blue light on the right. A rounded glass plaque sits in the pale strip, marked with a red dot, and says Echoes; it leads into that first piece, where it stays in the same corner as Expression and leads back. White words in the dark upper right read Welcome to my space where I explore expression; small print in the lower right gives the copyright, Saiman Adhikari. Also: home page, landing page, portfolio, photo exhibition.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chicle&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sekuya&display=swap">
 <style>
-:root{color-scheme:light;--wall:#fbf8f2;--ink:#1c3335;--soft:#4a5149;--blue:#180FC2;
-  --side:calc(var(--p) + var(--edge) + 24px);--w:min(100vw - var(--side) - var(--left,0px) - 32px,1240px,max(300px,(100svh - 80px)*var(--ar,1.5)));--bay:calc(var(--w) + clamp(32px,10vw,180px));
-  --edge:clamp(16px,2.5vw,32px);--p:clamp(170px,20vw,260px);--P:calc(min(100vw,100svh) - 32px);--ease:cubic-bezier(.22,.8,.24,1)}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+/* The photograph covers the screen, pinned to its left edge so the pale strip always shows.
+   --D is its width on screen; the plaque and the words are placed in the photograph's own proportions.
+   The same --q and --hx are worked out on the Echoes page, so the plaque stays in the same spot. */
+:root{color-scheme:light;--red:#C2150F;--ar:1.5083;--edge:clamp(16px,2.5vw,32px);--ease:cubic-bezier(.22,.8,.24,1);
+  --D:max(100vw,100svh*var(--ar));--q:min(260px,var(--D)*.12);--hx:calc(var(--D)*.02);--x0:0px;
+  --say:clamp(15px,var(--D)*.017,30px);--small:clamp(11px,var(--D)*.009,14px)}
+/* tall screens: the photograph is cropped a little from the left, leaving just enough pale strip for the plaque */
+@media(orientation:portrait){:root{--q:clamp(104px,28vw,180px);--hx:clamp(12px,3vw,24px);
+  --x0:max(0px,var(--D)*.165 - var(--q) - 2*var(--hx));
+  --say:max(13px,min(26px,(100vw - var(--D)*.235 + var(--x0) - var(--edge))/17.6));
+  --small:max(9px,min(12px,(100vw - var(--D)*.235 + var(--x0) - 1.6*var(--edge))/16.5))}
+  footer{letter-spacing:0}}
+*{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-/* small prints: as many as fit the column above the plaque */
-/* print sizes live on the root so the main photograph can make room for them */
-:root{--n:1;--tw:min(var(--p),calc((100svh - 2*var(--edge) - var(--p) - 24px - (var(--n) - 1)*14px)/var(--n)*1.48));--th:calc(var(--tw)/1.48)}
-body{margin:0;background:var(--wall);color:var(--ink);font:400 18px/1.65 Chicle,Georgia,serif;overflow-x:clip;display:grid;align-content:center;transition:background-color .9s}
-button{font:400 17px/1 Chicle,Georgia,serif;color:var(--ink);background:none;border:1px solid #1c333580;border-radius:2px;min-height:44px;padding:0 18px;cursor:pointer}
-button:hover{background:var(--ink);color:#fff6e4}
-button:disabled{opacity:.4;cursor:default;background:none;color:var(--ink)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+body{margin:0;background:#2f3533;overflow:hidden;font-family:Sekuya,Georgia,serif}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 
-/* the photographs, hung on a white wall */
-#walk{margin-right:var(--side);margin-left:var(--left,0px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--bay)/2)}
-#walk::-webkit-scrollbar{display:none}
-.bay{flex:0 0 var(--bay);scroll-snap-align:center;display:grid;justify-items:center;padding:40px 0}
-.print{width:var(--w);opacity:.45;transition:opacity .9s}
-.print img{cursor:crosshair;display:block;width:100%;height:auto;background:#fff;box-shadow:0 0 0 1px #5a3c140f,0 2px 6px #5a3c141a}
-.on .print{opacity:1}
-.empty .print{aspect-ratio:3/2;border:1px dashed #1c333566}
-.bar{width:min(100% - 32px,1240px);margin:0 auto 24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
-.bar p{margin:0;font-size:16px;color:var(--soft);text-align:center}
-#next{justify-self:end}#prev{justify-self:start}
-footer{background:#efe6d6;padding:20px max(5vw,16px)}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px}
-footer a{color:inherit;font-size:17px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.photo{position:fixed;left:calc(-1*var(--x0));top:calc((100svh - var(--D)/var(--ar))/2);width:var(--D);height:calc(var(--D)/var(--ar) + 1px);object-fit:cover;display:block;max-width:none}
 
-/* the glass plaque */
-#veil{position:fixed;inset:0;z-index:4;background:#fbf8f238;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .7s var(--ease)}
-#plaque{position:fixed;z-index:5;right:var(--edge);bottom:var(--edge);width:var(--p);height:var(--p);color:#111;cursor:pointer;border-radius:16px;
+/* the words, white in the dark upper right of the photograph (never further left than the orange edge) */
+h1{position:fixed;margin:0;left:calc(var(--D)*.235 - var(--x0));right:calc(var(--edge)*1.6);top:calc(var(--edge)*1.6);text-align:right;
+  color:#fff;font-weight:400;font-size:var(--say);line-height:1.45;letter-spacing:.01em;text-shadow:0 1px 14px #0000004d}
+h1 span{display:block}
+
+/* the small print in the lower right: who made it */
+footer{position:fixed;margin:0;left:calc(var(--D)*.235 - var(--x0));right:calc(var(--edge)*1.6);bottom:calc(var(--edge)*1.2);text-align:right;
+  color:#ffffffd9;font-size:var(--small);line-height:1.7;letter-spacing:.04em;text-shadow:0 1px 10px #00000059}
+footer p{margin:0}
+
+/* the glass plaque in the pale strip, leading into the exhibition */
+#plaque{position:fixed;z-index:5;left:var(--hx);top:var(--hx);width:var(--q);height:var(--q);border-radius:16px;
+  display:grid;place-items:center;color:#1d1d1d;text-decoration:none;
   background:linear-gradient(135deg,#ffffff7a,#ffffff2e 55%,#ffffff4d);
   -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   border:1px solid #ffffffc0;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff59,0 1px 3px #2a1d0e26,0 14px 34px -10px #2a1d0e4d;
-  transition:width .7s var(--ease),height .7s var(--ease),right .7s var(--ease),bottom .7s var(--ease),border-radius .7s var(--ease),background .7s}
+  transition:background .4s,transform .4s var(--ease),box-shadow .4s var(--ease);view-transition-name:home}
 #plaque::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,#ffffff8c,#ffffff00 32%,#ffffff00 70%,#ffffff33)}
-#plaque:hover{background:linear-gradient(135deg,#ffffff99,#ffffff40 55%,#ffffff5e)}
-.dot{position:absolute;z-index:1;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px #180fc21f,0 3px 8px #180fc266;transition:transform .7s var(--ease)}
-.in{position:absolute;inset:0;padding:18px;overflow:hidden;border-radius:inherit;display:flex;flex-direction:column;transition:padding .7s var(--ease)}
-#plaque h2{font-size:calc(var(--p)*.32);line-height:1;font-weight:400;color:#1d1d1d;letter-spacing:0;text-align:center;margin:calc(var(--p)*.27 - 18px) 0 0;transition:font-size .7s var(--ease),margin .7s var(--ease),letter-spacing .7s var(--ease)}
-.txt{display:grid;flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
-.open .txt{flex:1 0 auto;grid-template-rows:auto}
-.place{margin:0 0 28px;font-style:italic;font-size:19px;line-height:1.3;color:#3b3b3b;display:flex;align-items:center;gap:12px}
-.place::before{content:"";width:28px;height:2px;border-radius:1px;background:var(--blue)}
-.snip,.full{grid-area:1/1}
-.snip{margin:calc(var(--p)*.08) 0 0;align-self:start;justify-self:center;max-width:16em;text-align:center;font-size:13px;line-height:1.4;color:#4a4a4a;transition:opacity .25s}
-.full{font-size:17px;line-height:1.65;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-.full p{margin:0 0 1.1em;text-wrap:pretty}
-.open #veil{opacity:1;pointer-events:auto}
-.open #plaque{right:calc((100vw - var(--P))/2);border-radius:24px;bottom:calc((100svh - var(--P))/2);width:var(--P);height:var(--P);cursor:auto;background:linear-gradient(135deg,#ffffffa6,#ffffff6b 55%,#ffffff80)}
-.open .dot{transform:scale(1.2)}
-.open .in{overflow-y:auto;padding:clamp(24px,5vw,56px)}
-.open #plaque h2{font-size:clamp(34px,5vw,48px);letter-spacing:0;text-align:left;margin:0 0 12px}
-.open .snip{opacity:0}
-.open .full{opacity:1;visibility:visible;transition:opacity .5s .35s}
+#plaque:hover{background:linear-gradient(135deg,#ffffff99,#ffffff40 55%,#ffffff5e);transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff59,0 2px 4px #2a1d0e26,0 20px 40px -12px #2a1d0e59}
+.dot{position:absolute;z-index:1;top:calc(var(--q)*.07);left:calc(var(--q)*.07);width:max(16px,var(--q)*.11);aspect-ratio:1;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #c2150f1f,0 3px 8px #c2150f66}
+.word{position:relative;font-size:calc(var(--q)*.15);line-height:1}
 
-/* the full-screen magnifier */
-#zoom{position:fixed;inset:0;z-index:8;overflow:hidden;background:#fbf8f2;opacity:0;pointer-events:none;transition:opacity .3s ease}
-#zoom.on{opacity:1}
-#zoom img{position:absolute;left:0;top:0;max-width:none;will-change:transform}
-.zooming #plaque,.zooming #thumbs,.zooming #lefts{pointer-events:none}
-
-/* the other photographs of a piece, waiting small in the top right */
-#thumbs{position:fixed;z-index:3;top:var(--edge);right:var(--edge);width:var(--tw);display:grid;gap:14px}
-/* tall prints wait in the bottom left corner instead */
-#lefts{position:fixed;z-index:3;left:var(--edge);bottom:var(--edge);display:flex;gap:14px;align-items:flex-end}
-#lefts .thumb{width:auto}
-.thumb{display:flex;justify-content:center;width:100%;height:var(--th);min-height:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer}
-.thumb:hover{background:none}
-.thumb img{display:block;width:auto;height:100%;max-width:100%;background:#fff;box-shadow:0 0 0 1px #5a3c140f,0 2px 6px #5a3c141a;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.thumb:hover img{transform:translateY(-3px);box-shadow:0 0 0 1px #5a3c1414,0 10px 22px -6px #5a3c1440}
-.fly{position:fixed;z-index:7;margin:0;pointer-events:none;transform-origin:0 0;background:#fff;box-shadow:0 0 0 1px #5a3c140f,0 8px 24px -6px #5a3c1440}
-/* tall screens: the plaque gets its own space under the photograph instead of beside it */
-@media(orientation:portrait){:root{--w:min(100vw - 32px,1240px,max(260px,(100svh - 80px - var(--side))*var(--ar,1.5)))}#walk{margin-right:0;margin-left:0}body{padding-bottom:var(--side)}
-  :root{--tw:min(var(--p),calc((100vw - 2*var(--edge) - (var(--n) - 1)*14px)/var(--n)))}
-  #thumbs{width:auto;grid-auto-flow:column;grid-auto-columns:var(--tw)}
-  body.thumbs{--tp:calc(var(--th) + var(--edge) + 16px);padding-top:var(--tp);--w:min(100vw - 32px,1240px,max(240px,(100svh - 80px - var(--side) - var(--tp))*var(--ar,1.5)));--bay:calc(var(--w) + clamp(32px,10vw,180px))}}
-@media(max-width:600px){body{font-size:17px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* moving to Echoes, the plaque stays put and turns into Expression */
+@view-transition{navigation:auto}
+::view-transition-group(home){animation-duration:.6s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
-<div id="walk" role="region" aria-label="Gallery wall" tabindex="0"></div>
-<div class="bar"><button id="prev">Previous</button><p id="where" aria-live="polite"></p><button id="next">Next</button></div>
-<footer><nav id="list" aria-label="Photographs"></nav></footer>
-<div id="thumbs" aria-label="More photographs of this piece"></div>
-<div id="lefts" aria-label="More photographs of this piece"></div>
-<div id="zoom" aria-hidden="true"><img alt=""></div>
-<div id="veil"></div>
-<div id="plaque" role="button" tabindex="0" aria-expanded="false" aria-label="Read the memoir">
-  <span class="dot" aria-hidden="true"></span>
-  <div class="in"><h2 id="ptitle"></h2><div class="txt"><p class="snip" id="snip"></p><div class="full" id="full"></div></div></div>
-</div>
-
-<script src="works.js"></script>
-<script>
-{
-const $=id=>document.getElementById(id), walk=$('walk'), plaque=$('plaque');
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
-const stops=[...WORKS];
-const shots=s=>s.photos||(s.photo?[{photo:s.photo,zoom:s.zoom,width:s.width,height:s.height,alt:s.alt}]:[]);
-/* ord[i][0] hangs large; the rest are the small prints, top to bottom */
-const ord=stops.map(s=>shots(s).map((_,k)=>k)), cur=i=>shots(stops[i])[ord[i][0]];
-document.querySelector('.bar').hidden=document.querySelector('footer').hidden=stops.length+SPACE_FOR_NEXT<2;
-if(SPACE_FOR_NEXT)stops.push({id:'next-photograph',title:'The next photograph hangs here',empty:true,wall:'#fbf8f2',text:''});
-
-const bays=stops.map(s=>{
-  const bay=el('div','bay'+(s.empty?' empty':''));
-  const print=el('div','print');
-  if(!s.empty)print.append(el('img'));
-  bay.append(print);walk.append(bay);
-  return bay;
-});
-function hang(i){const img=bays[i].querySelector('img'),p=cur(i);if(!img||!p)return;img.alt=p.alt;img.width=p.width;img.height=p.height;img.src=p.photo}
-const shape=i=>{const p=cur(i);if(p)document.documentElement.style.setProperty('--ar',(p.width/p.height).toFixed(4))};
-bays.forEach((b,i)=>hang(i));
-const thumbs=$('thumbs'), lefts=$('lefts'), root=document.documentElement;
-function lay(){
-  const s=stops[now],list=shots(s);
-  const made=ord[now].slice(1).map((k,j)=>{const p=list[k],b=el('button','thumb');b.dataset.j=j+1;b.tall=p.height>p.width;b.ar=p.width/p.height;b.setAttribute('aria-label',`Show photograph ${k+1} of ${s.title}`);const im=el('img');im.alt='';im.width=p.width;im.height=p.height;im.src=p.photo;b.append(im);return b});
-  thumbs.replaceChildren(...made.filter(b=>!b.tall));
-  lefts.replaceChildren(...made.filter(b=>b.tall));
-  const tall=[...lefts.children],lar=tall.reduce((a,b)=>a+b.ar,0);
-  root.style.setProperty('--left',tall.length?`calc(var(--th)*${lar.toFixed(4)} + ${(tall.length-1)*14}px + var(--edge) + 24px)`:'0px');
-  document.body.classList.toggle('thumbs',thumbs.children.length>0);
-  root.style.setProperty('--n',Math.max(1,thumbs.children.length));
-}
-WORKS.forEach(s=>{const a=el('a','',s.title);a.href='#'+s.id;$('list').append(a)});
-
-const isOpen=()=>document.body.classList.contains('open');
-function setOpen(on){
-  document.body.classList.toggle('open',on);
-  plaque.setAttribute('aria-expanded',on);
-  plaque.setAttribute('aria-label',on?'Close the memoir':'Read the memoir');
-  if(on)plaque.querySelector('.in').scrollTop=0;
-}
-
-let now=-1;
-const calm=matchMedia('(prefers-reduced-motion:reduce)');
-function show(i){
-  if(i===now)return;
-  now=i;
-  const s=stops[i];
-  bays.forEach((b,n)=>b.classList.toggle('on',n===i));
-  document.body.style.setProperty('--wall',s.wall);
-  setOpen(false);
-  plaque.hidden=!!s.empty;
-  shape(i);lay();
-  const words=s.text.trim().split(/\s+/);
-  $('ptitle').textContent=s.title;
-  const n=s.snippetWords||6;
-  $('snip').textContent=words.slice(0,n).join(' ').replace(/[.,;:!?]+$/,'')+(words.length>n?'…':'');
-  $('full').replaceChildren(...(s.place?[el('p','place',s.place)]:[]),...s.text.trim().split(/\n\s*\n/).filter(Boolean).map(p=>el('p','',p)));
-  $('where').textContent=s.empty?'An empty spot':`Photograph ${i+1} of ${WORKS.length}`;
-  $('prev').disabled=i===0;
-  $('next').disabled=i===stops.length-1;
-}
-function go(i,jump){
-  i=Math.max(0,Math.min(stops.length-1,i));
-  const b=bays[i];
-  walk.scrollTo({left:b.offsetLeft-walk.offsetLeft+b.offsetWidth/2-walk.clientWidth/2,behavior:jump||calm.matches?'instant':'smooth'});
-}
-function nearest(){
-  const r=walk.getBoundingClientRect(),mid=r.left+r.width/2;
-  let best=0,gap=Infinity;
-  bays.forEach((b,i)=>{const q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-mid);if(d<gap){gap=d;best=i}});
-  return best;
-}
-let rest;
-walk.addEventListener('scroll',()=>{
-  show(nearest());
-  clearTimeout(rest);
-  rest=setTimeout(()=>{try{history.replaceState(null,'','#'+stops[now].id)}catch{}},250);
-},{passive:true});
-
-plaque.addEventListener('click',()=>{if(String(getSelection()))return;setOpen(!isOpen())});
-$('veil').addEventListener('click',()=>setOpen(false));
-plaque.addEventListener('keydown',e=>{if(e.target===plaque&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setOpen(!isOpen())}});
-$('prev').onclick=()=>go(now-1);
-$('next').onclick=()=>go(now+1);
-$('list').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(stops.findIndex(s=>'#'+s.id===a.getAttribute('href')))};
-addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&isOpen()){setOpen(false);plaque.focus();return}
-  if(isOpen()||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-  const d={ArrowLeft:-1,ArrowRight:1}[e.key];
-  if(d){e.preventDefault();go(now+d)}
-});
-const fromHash=()=>Math.max(0,stops.findIndex(s=>'#'+s.id===location.hash));
-addEventListener('hashchange',()=>go(fromHash()));
-const start=fromHash();
-show(start);go(start,true);
-if(location.search.includes('plaque=open'))setOpen(true);
-
-/* magnifier: follows the mouse over the photograph, the wheel changes how close it looks */
-const zoom=$('zoom'), zimg=zoom.querySelector('img'), fine=matchMedia('(hover:hover) and (pointer:fine)');
-let Z=2.5, zoomed=false, at=null, tx=0, ty=0, cx=0, cy=0, run=0;
-/* load each large scan quietly after the page; until it arrives the close-up uses the page photo */
-const ready=new Set();
-addEventListener('load',()=>{for(const s of WORKS)for(const p of shots(s))if(p.zoom){const im=new Image();im.onload=()=>{ready.add(p.zoom);if(zoomed&&cur(now)===p)zimg.src=p.zoom};im.src=p.zoom}});
-const inside=(r,x,y)=>r&&r.width>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
-const photoRect=()=>{const i=bays[now]&&bays[now].querySelector('img');return i&&i.getBoundingClientRect()};
-function setZoom(on){
-  if(on===zoomed)return;
-  zoomed=on;
-  if(on){const p=cur(now),src=p.zoom&&ready.has(p.zoom)?p.zoom:p.photo;if(zimg.getAttribute('src')!==src)zimg.src=src}
-  zoom.classList.toggle('on',on);
-  document.body.classList.toggle('zooming',on);
-  if(on)place(true);
-}
-function place(snap){
-  const r=photoRect();
-  if(!zoomed||!at||!r)return;
-  const p=cur(now),ar=p.width/p.height,vw=innerWidth,vh=innerHeight;
-  let w=Math.max(r.width*Z,vw,vh*ar),h=w/ar;
-  zimg.style.width=w+'px';zimg.style.height=h+'px';
-  const u=Math.min(1,Math.max(0,(at.x-r.left)/r.width)),v=Math.min(1,Math.max(0,(at.y-r.top)/r.height));
-  tx=-(w-vw)*u;ty=-(h-vh)*v;
-  if(snap||calm.matches){cx=tx;cy=ty}
-  if(!run)run=requestAnimationFrame(glide);
-}
-function glide(){
-  run=0;
-  cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;
-  if(Math.abs(tx-cx)<.3&&Math.abs(ty-cy)<.3){cx=tx;cy=ty}
-  zimg.style.transform=`translate3d(${cx}px,${cy}px,0)`;
-  if(zoomed&&(cx!==tx||cy!==ty))run=requestAnimationFrame(glide);
-}
-function track(x,y){
-  at={x,y};
-  if(flying)return;
-  const s=stops[now],over=inside(photoRect(),x,y),onPlaque=inside(plaque.getBoundingClientRect(),x,y);
-  setZoom(!isOpen()&&!s.empty&&over&&(zoomed||!onPlaque));
-  place(false);
-}
-document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&fine.matches)track(e.clientX,e.clientY)},{passive:true});
-document.documentElement.addEventListener('mouseleave',()=>{at=null;setZoom(false)});
-addEventListener('blur',()=>setZoom(false));
-addEventListener('resize',()=>place(true));
-addEventListener('wheel',e=>{
-  if(!zoomed)return;
-  e.preventDefault();
-  Z=Math.min(8,Math.max(1.2,Z*Math.exp(-e.deltaY*.0015)));
-  place(false);
-},{passive:false});
-plaque.addEventListener('click',()=>setZoom(false));
-
-/* clicking a small print swaps it with the large one, each gliding to the other's place */
-let flying=0;
-function fly(src,from,to,target){
-  const c=el('img','fly');c.src=src;c.alt='';
-  Object.assign(c.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
-  document.body.append(c);target.style.visibility='hidden';flying++;
-  const a=c.animate([{transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`},{transform:'none'}],{duration:820,easing:'cubic-bezier(.22,.8,.24,1)'});
-  let over=false;const done=()=>{if(over)return;over=true;target.style.visibility='';c.remove();flying--};
-  a.onfinish=done;a.oncancel=done;setTimeout(done,1100);
-}
-const pickPrint=e=>{
-  const b=e.target.closest('.thumb');if(!b||flying)return;
-  const j=+b.dataset.j,o=ord[now],k=o[j],old=o[0],main=bays[now].querySelector('img');
-  const r1=main.getBoundingClientRect(),r2=b.querySelector('img').getBoundingClientRect();
-  setZoom(false);
-  o[0]=k;o[j]=old;hang(now);shape(now);lay();
-  const back=document.querySelector(`.thumb[data-j="${j}"] img`);
-  if(calm.matches||!back)return;
-  fly(cur(now).photo,r2,main.getBoundingClientRect(),main);
-  fly(shots(stops[now])[old].photo,r1,back.getBoundingClientRect(),back);
-};
-thumbs.addEventListener('click',pickPrint);
-lefts.addEventListener('click',pickPrint);
-}
-</script>
+<img class="photo" src="photos/welcome.jpg" srcset="photos/welcome.jpg 2000w, photos/welcome-full.jpg 3130w" sizes="max(100vw, 150.83svh)" width="2000" height="1326" alt="An abstract frame of film: a pale peach glow on the left with a ragged, flame-like edge, and to the right a dark grey field crossed by a soft diagonal streak of blue light.">
+<h1><span>Welcome to my space</span> <span>where I explore</span> <span>expression</span></h1>
+<footer><p>&copy; Saiman Adhikari</p></footer>
+<a id="plaque" href="echoes.html" aria-label="Echoes: enter the first piece"><span class="dot" aria-hidden="true"></span><span class="word">Echoes</span></a>
 </body>
 </html>
